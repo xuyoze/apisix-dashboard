@@ -88,12 +88,27 @@ export const RouteList = (props: RouteListProps) => {
       ),
     }),
     helper.display({
+      id: 'host',
+      header: 'HOST',
+      meta: { className: 'w-72' },
+      cell: ({ row }) => {
+        const { host, hosts } = row.original.value;
+        return (
+          <ChipList
+            limit={5}
+            truncate={false}
+            values={host ? [host] : (hosts ?? [])}
+          />
+        );
+      },
+    }),
+    helper.display({
       id: 'uri',
       header: 'URI',
       meta: { className: 'w-52' },
       cell: ({ row }) => {
         const { uri, uris } = row.original.value;
-        return <ChipList values={uri ? [uri] : (uris ?? [])} />;
+        return <ChipList limit={5} values={uri ? [uri] : (uris ?? [])} />;
       },
     }),
     helper.display({

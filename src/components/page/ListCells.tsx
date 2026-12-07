@@ -48,9 +48,12 @@ export const IdentityCell = ({ id, name, link }: IdentityCellProps) => {
 export const ChipList = ({
   values,
   limit = 2,
+  truncate = true,
 }: {
   values: string[];
   limit?: number;
+  /** Clamp a long value to one line with an ellipsis. */
+  truncate?: boolean;
 }) => {
   if (values.length === 0) return '-';
   const hidden = values.slice(limit);
@@ -60,7 +63,9 @@ export const ChipList = ({
         <code
           key={value}
           title={value}
-          className="max-w-full truncate rounded bg-muted px-1.5 py-0.5 text-xs"
+          className={`rounded bg-muted px-1.5 py-0.5 text-xs ${
+            truncate ? 'max-w-full truncate' : 'whitespace-nowrap'
+          }`}
         >
           {value}
         </code>

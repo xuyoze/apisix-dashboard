@@ -309,6 +309,12 @@ test('should CRUD route with all fields', async ({ page }) => {
     // Find the row with our route
     const row = routesPom.getRow(page, routeNameWithAllFields);
     await expect(row).toBeVisible();
+    await expect(row.getByRole('cell').nth(1)).toContainText(
+      'updated-example.com'
+    );
+    await expect(row.getByRole('cell').nth(2)).toContainText(
+      `${routeUri}-updated`
+    );
   });
 
   await test.step('delete route in detail page', async () => {
